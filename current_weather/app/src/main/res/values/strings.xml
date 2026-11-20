@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Текущая погода</string>
+    <string name="city">Город</string>
+    <string name="default_city">Иркутск</string>
+    <string name="update">Обновить</string>
+    <string name="enter_city">Введите название города</string>
+    <string name="missing_key">Добавьте ключ OpenWeatherMap в local.properties</string>
+    <string name="invalid_key">OpenWeatherMap отклонил ключ API</string>
+    <string name="city_not_found">Город не найден</string>
+    <string name="loading">Загрузка…</string>
+    <string name="load_failed">Не удалось загрузить погоду</string>
+    <string name="temperature">%1$.1f °C</string>
+    <string name="cloudiness">Облачность: %1$d%%</string>
+    <string name="wind">Ветер: %1$.1f м/с</string>
+    <string name="wind_direction">Направление ветра: %1$d°</string>
+</resources>
