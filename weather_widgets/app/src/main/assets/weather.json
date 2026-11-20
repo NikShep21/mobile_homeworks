@@ -1,0 +1,56 @@
+{
+  "Irkutsk,RU": {
+    "name": "Иркутск",
+    "main": {
+      "temp": -4
+    },
+    "weather": [
+      {
+        "description": "переменная облачность"
+      }
+    ],
+    "clouds": {
+      "all": 42
+    },
+    "wind": {
+      "speed": 2.4,
+      "deg": 90
+    }
+  },
+  "Moscow,RU": {
+    "name": "Москва",
+    "main": {
+      "temp": 2
+    },
+    "weather": [
+      {
+        "description": "пасмурно"
+      }
+    ],
+    "clouds": {
+      "all": 95
+    },
+    "wind": {
+      "speed": 4.1,
+      "deg": 180
+    }
+  },
+  "Vladivostok,RU": {
+    "name": "Владивосток",
+    "main": {
+      "temp": 5
+    },
+    "weather": [
+      {
+        "description": "ясно"
+      }
+    ],
+    "clouds": {
+      "all": 10
+    },
+    "wind": {
+      "speed": 6.2,
+      "deg": 300
+    }
+  }
+}

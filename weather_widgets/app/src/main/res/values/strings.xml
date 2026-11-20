@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Погода с виджетами</string>
+    <string name="title">Погода</string>
+    <string name="city">Город</string>
+    <string name="refresh">Обновить</string>
+    <string name="celsius">°C</string>
+    <string name="fahrenheit">°F</string>
+    <string name="show_wind_direction">Показывать направление ветра</string>
+    <string name="loading">Загрузка…</string>
+    <string name="load_failed">Не удалось загрузить погоду</string>
+    <string name="sample_weather">Демонстрационные данные</string>
+    <string name="temp_c">%1$.1f °C</string>
+    <string name="temp_f">%1$.1f °F</string>
+    <string name="cloud_label">Облачность</string>
+    <string name="cloudiness">%1$d%%</string>
+    <string name="wind_label">Ветер</string>
+    <string name="wind">%1$.1f м/с</string>
+    <string name="wind_direction">Направление ветра: %1$d°</string>
+
+    <string-array name="cities">
+        <item>Иркутск</item>
+        <item>Москва</item>
+        <item>Владивосток</item>
+    </string-array>
+    <string-array name="city_queries" translatable="false">
+        <item>Irkutsk,RU</item>
+        <item>Moscow,RU</item>
+        <item>Vladivostok,RU</item>
+    </string-array>
+</resources>
