@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Меморина</string>
+    <string name="instruction">Нажми на карту, чтобы её открыть</string>
+    <string name="closed_card">Закрытая карта</string>
+    <string name="face_sun">Солнце</string>
+    <string name="face_moon">Луна</string>
+    <string name="face_leaf">Лист</string>
+    <string name="face_wave">Волна</string>
+    <string name="face_peak">Горы</string>
+    <string name="face_spark">Звезда</string>
+    <string name="face_gem">Кристалл</string>
+    <string name="face_orbit">Планета</string>
+</resources>
