@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Меморина</string>
-    <string name="instruction">Нажми на карту, чтобы её открыть</string>
+    <string name="instruction">Найди пару</string>
+    <string name="win_message">Победа! Все пары найдены.</string>
+    <string name="play_again">Сыграть ещё</string>
     <string name="closed_card">Закрытая карта</string>
     <string name="face_sun">Солнце</string>
     <string name="face_moon">Луна</string>

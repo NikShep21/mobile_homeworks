@@ -25,6 +25,7 @@
             android:textSize="34sp" />
 
         <TextView
+            android:id="@+id/instruction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -39,5 +40,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/play_again"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:text="@string/play_again"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
