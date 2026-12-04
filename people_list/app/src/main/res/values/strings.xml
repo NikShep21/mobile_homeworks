@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Список людей</string>
+    <string name="people_count">Всего: %1$d</string>
+    <string name="add_person">Добавить человека</string>
+    <string name="full_name">%1$s %2$s</string>
+
+    <string-array name="first_names">
+        <item>Алексей</item>
+        <item>Андрей</item>
+        <item>Артём</item>
+        <item>Даниил</item>
+        <item>Иван</item>
+        <item>Илья</item>
+        <item>Кирилл</item>
+        <item>Максим</item>
+        <item>Михаил</item>
+        <item>Никита</item>
+        <item>Павел</item>
+        <item>Роман</item>
+    </string-array>
+
+    <string-array name="last_names">
+        <item>Белов</item>
+        <item>Волков</item>
+        <item>Громов</item>
+        <item>Ковалёв</item>
+        <item>Крылов</item>
+        <item>Лебедев</item>
+        <item>Морозов</item>
+        <item>Никитин</item>
+        <item>Орлов</item>
+        <item>Романов</item>
+        <item>Соколов</item>
+        <item>Яковлев</item>
+    </string-array>
+</resources>
