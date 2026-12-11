@@ -1,0 +1,18 @@
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAF8F3</item>
+        <item name="android:statusBarColor">#FAF8F3</item>
+        <item name="android:navigationBarColor">#FAF8F3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#274649</item>
+    </style>
+
+    <style name="TestButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/test_button_background</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+</resources>

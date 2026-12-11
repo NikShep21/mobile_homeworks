@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Подарочек</string>
+    <string name="main_text_button">Test Button</string>
+    <string name="gift_box">Подарочная коробка</string>
+</resources>
