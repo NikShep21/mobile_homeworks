@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -23,50 +24,47 @@
             android:layout_marginTop="16dp"
             android:orientation="horizontal">
 
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginEnd="12dp"
-                android:orientation="vertical">
+                android:layout_weight="1"
+                android:hint="@string/crypto">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:labelFor="@id/crypto"
-                    android:text="@string/crypto" />
-
-                <Spinner
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/crypto"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:entries="@array/cryptos" />
-            </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:dropDownVerticalOffset="4dp"
+                    android:freezesText="true"
+                    android:inputType="none"
+                    app:simpleItems="@array/cryptos" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:hint="@string/fiat">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:labelFor="@id/fiat"
-                    android:text="@string/fiat" />
-
-                <Spinner
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/fiat"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:entries="@array/fiats" />
-            </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:dropDownVerticalOffset="4dp"
+                    android:freezesText="true"
+                    android:inputType="none"
+                    app:simpleItems="@array/fiats" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/refresh"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/refresh" />
 
         <TextView
@@ -90,29 +88,21 @@
             android:accessibilityLiveRegion="polite"
             android:visibility="gone" />
 
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:hint="@string/auto_refresh">
 
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/auto"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:minHeight="48dp"
-                android:text="@string/auto_refresh" />
-
-            <Spinner
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/interval"
-                android:layout_width="100dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="16dp"
-                android:contentDescription="@string/interval"
-                android:entries="@array/intervals" />
-        </LinearLayout>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:dropDownVerticalOffset="4dp"
+                android:inputType="none"
+                app:simpleItems="@array/intervals" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -131,7 +121,9 @@
                 android:id="@+id/history"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:headerDividersEnabled="false" />
+                android:divider="?attr/colorOutlineVariant"
+                android:dividerHeight="1dp"
+                android:footerDividersEnabled="false" />
 
             <TextView
                 android:id="@+id/empty_history"

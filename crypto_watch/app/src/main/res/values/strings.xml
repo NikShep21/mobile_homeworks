@@ -6,7 +6,6 @@
     <string name="fiat">Валюта</string>
     <string name="refresh">Обновить</string>
     <string name="auto_refresh">Автообновление</string>
-    <string name="interval">Интервал автообновления</string>
     <string name="history">История</string>
     <string name="empty_history">История пока пуста</string>
     <string name="no_quote">—</string>
@@ -17,8 +16,6 @@
     <string name="update_error">Не удалось загрузить котировку</string>
     <string name="pair_format">%1$s / %2$s</string>
     <string name="price_format">%1$s %2$s</string>
-    <string name="history_row">%1$s · %3$s %2$s\n%4$s</string>
-
     <string-array name="cryptos">
         <item>ETH</item>
         <item>BTC</item>
@@ -30,12 +27,14 @@
         <item>JPY</item>
     </string-array>
     <string-array name="intervals">
+        <item>Вручную</item>
         <item>30 с</item>
         <item>1 мин</item>
         <item>2 мин</item>
         <item>5 мин</item>
     </string-array>
     <integer-array name="interval_seconds">
+        <item>0</item>
         <item>30</item>
         <item>60</item>
         <item>120</item>

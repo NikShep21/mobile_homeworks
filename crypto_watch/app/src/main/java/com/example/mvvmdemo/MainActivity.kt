@@ -2,29 +2,26 @@ package com.example.mvvmdemo
 
 import android.os.Bundle
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ListView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import java.text.DateFormat
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import java.text.NumberFormat
-import java.util.Date
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private var timer: Job? = null
+    private var intervalIndex = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,46 +34,39 @@ class MainActivity : AppCompatActivity() {
         }
 
         val viewModel = ViewModelProvider(this)[MainViewModel::class.java]
-        val crypto = findViewById<Spinner>(R.id.crypto)
-        val fiat = findViewById<Spinner>(R.id.fiat)
-        val interval = findViewById<Spinner>(R.id.interval)
-        val auto = findViewById<SwitchCompat>(R.id.auto)
+        val crypto = findViewById<MaterialAutoCompleteTextView>(R.id.crypto)
+        val fiat = findViewById<MaterialAutoCompleteTextView>(R.id.fiat)
+        val interval = findViewById<MaterialAutoCompleteTextView>(R.id.interval)
         val refresh = findViewById<Button>(R.id.refresh)
         val price = findViewById<TextView>(R.id.price)
         val pair = findViewById<TextView>(R.id.pair)
         val status = findViewById<TextView>(R.id.status)
         val history = findViewById<ListView>(R.id.history)
-        val rows = ArrayAdapter<String>(this, android.R.layout.simple_list_item_1)
-        history.adapter = rows
-        history.emptyView = findViewById(R.id.empty_history)
 
         val priceFormat = NumberFormat.getNumberInstance().apply {
             minimumFractionDigits = 2
-            maximumFractionDigits = 6
+            maximumFractionDigits = 2
         }
-        val dateFormat = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM)
+        val rows = QuoteAdapter(this, priceFormat)
+        history.adapter = rows
+        history.emptyView = findViewById(R.id.empty_history)
+
+        crypto.setText(resources.getStringArray(R.array.cryptos).first(), false)
+        fiat.setText(Fiat.USD.name, false)
+        intervalIndex = savedInstanceState?.getInt("interval") ?: 0
+        interval.setText(resources.getStringArray(R.array.intervals)[intervalIndex], false)
         val seconds = resources.getIntArray(R.array.interval_seconds)
 
-        fun requestQuote() {
-            viewModel.refresh(crypto.selectedItem.toString(), Fiat.entries[fiat.selectedItemPosition])
+        val requestQuote = {
+            viewModel.refresh(crypto.text.toString(), Fiat.valueOf(fiat.text.toString()))
         }
 
         refresh.setOnClickListener { requestQuote() }
-        auto.setOnCheckedChangeListener { _, checked ->
-            timer?.cancel()
-            interval.isEnabled = !checked
-            if (checked) {
-                val intervalMs = seconds[interval.selectedItemPosition] * 1_000L
-                timer = lifecycleScope.launch {
-                    repeatOnLifecycle(Lifecycle.State.STARTED) {
-                        while (true) {
-                            delay(intervalMs)
-                            requestQuote()
-                        }
-                    }
-                }
-            }
+        interval.setOnItemClickListener { _, _, position, _ ->
+            intervalIndex = position
+            scheduleUpdates(seconds[position], requestQuote)
         }
+        scheduleUpdates(seconds[intervalIndex], requestQuote)
 
         viewModel.state.observe(this) { state ->
             refresh.isEnabled = !state.loading
@@ -95,16 +85,25 @@ class MainActivity : AppCompatActivity() {
             if (rows.count != state.history.size) {
                 rows.setNotifyOnChange(false)
                 rows.clear()
-                rows.addAll(state.history.map { quote ->
-                    getString(
-                        R.string.history_row,
-                        quote.crypto,
-                        quote.fiat.name,
-                        priceFormat.format(quote.price),
-                        dateFormat.format(Date(quote.timestamp))
-                    )
-                })
+                rows.addAll(state.history)
                 rows.notifyDataSetChanged()
+            }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("interval", intervalIndex)
+    }
+
+    private fun scheduleUpdates(seconds: Int, refresh: () -> Unit) {
+        timer?.cancel()
+        timer = if (seconds == 0) null else lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    delay(seconds * 1_000L)
+                    refresh()
+                }
             }
         }
     }
