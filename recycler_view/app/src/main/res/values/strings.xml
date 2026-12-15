@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Палитра</string>
+    <string name="template">#%1$06X</string>
+</resources>

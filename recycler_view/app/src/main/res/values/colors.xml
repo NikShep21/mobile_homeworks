@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="swatch_text">#222029</color>
+    <color name="palette_rose">#F0B6BF</color>
+    <color name="palette_coral">#F4B39B</color>
+    <color name="palette_peach">#F7CBA2</color>
+    <color name="palette_honey">#F5DB9B</color>
+    <color name="palette_lime">#DDE6A0</color>
+    <color name="palette_sage">#BDDBAF</color>
+    <color name="palette_mint">#A7DBCA</color>
+    <color name="palette_aqua">#A8DBE3</color>
+    <color name="palette_sky">#B2CDF4</color>
+    <color name="palette_lavender">#C4C2F3</color>
+    <color name="palette_lilac">#DCC0EE</color>
+    <color name="palette_orchid">#EDBBDB</color>
+
+    <array name="palette">
+        <item>@color/palette_rose</item>
+        <item>@color/palette_coral</item>
+        <item>@color/palette_peach</item>
+        <item>@color/palette_honey</item>
+        <item>@color/palette_lime</item>
+        <item>@color/palette_sage</item>
+        <item>@color/palette_mint</item>
+        <item>@color/palette_aqua</item>
+        <item>@color/palette_sky</item>
+        <item>@color/palette_lavender</item>
+        <item>@color/palette_lilac</item>
+        <item>@color/palette_orchid</item>
+    </array>
+</resources>
