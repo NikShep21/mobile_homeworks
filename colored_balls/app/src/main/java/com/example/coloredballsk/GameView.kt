@@ -8,7 +8,7 @@ import android.view.MotionEvent
 import android.view.View
 import kotlin.random.Random
 
-class GameView(context: Context) : View(context) {
+class GameView(context: Context, private val onGameFinished: () -> Unit) : View(context) {
     private data class Circle(var x: Float, var y: Float, val color: Int) {
         fun contains(touchX: Float, touchY: Float, radius: Float): Boolean {
             val dx = touchX - x
@@ -27,6 +27,9 @@ class GameView(context: Context) : View(context) {
     private val board = RectF()
     private val pocket = RectF()
     private val circles = mutableListOf<Circle>()
+    private val columns get() = if (board.width() >= board.height()) 3 else 2
+    private val cellWidth get() = board.width() / columns
+    private val cellHeight get() = board.height() / (colors.size / columns)
     private var radius = 0f
     private var drag: Drag? = null
     private var initialized = false
@@ -61,10 +64,6 @@ class GameView(context: Context) : View(context) {
             return
         }
 
-        val columns = if (board.width() >= board.height()) 3 else 2
-        val rows = colors.size / columns
-        val cellWidth = board.width() / columns
-        val cellHeight = board.height() / rows
         radius = minOf(26 * density, cellWidth * 0.27f, cellHeight * 0.27f)
         drag = null
 
@@ -76,15 +75,22 @@ class GameView(context: Context) : View(context) {
                 circle.y = (board.top + y * board.height()).coerceIn(board.top + radius, board.bottom - radius)
             }
         } else {
-            colors.shuffled().forEachIndexed { index, color ->
-                val x = board.left + (index % columns + 0.5f + Random.nextFloat() * 0.36f - 0.18f) * cellWidth
-                val y = board.top + (index / columns + 0.5f + Random.nextFloat() * 0.36f - 0.18f) * cellHeight
-                circles.add(Circle(x, y, color))
-            }
-            circles.shuffle()
-            initialized = true
-            updateDescription()
+            startRound()
         }
+    }
+
+    fun startRound() {
+        circles.clear()
+        drag = null
+        colors.shuffled().forEachIndexed { index, color ->
+            val x = board.left + (index % columns + 0.5f + Random.nextFloat() * 0.36f - 0.18f) * cellWidth
+            val y = board.top + (index / columns + 0.5f + Random.nextFloat() * 0.36f - 0.18f) * cellHeight
+            circles.add(Circle(x, y, color))
+        }
+        circles.shuffle()
+        initialized = true
+        updateDescription()
+        invalidate()
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -152,6 +158,7 @@ class GameView(context: Context) : View(context) {
                     if (current.circle === circles.first() && fitsInPocket(x, y)) {
                         circles.removeAt(0)
                         updateDescription()
+                        if (circles.isEmpty()) onGameFinished()
                     }
                     drag = null
                     performClick()
