@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Цветные шары</string>
+    <string name="progress">%1$d / %2$d</string>
+    <string name="pocket">Луза</string>
+    <string name="game_finished">Игра закончена</string>
+</resources>
